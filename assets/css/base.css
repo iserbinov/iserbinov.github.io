@@ -220,6 +220,8 @@ footer{padding-top:0}
   .g-lab::before{content:"";position:absolute;left:-24px;top:5px;width:7px;height:7px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:1px solid var(--fg);z-index:1}
   .g-row.now .g-lab::before{background:var(--accent-fill);border-color:var(--accent-fill)}
   .g-lab .gy{order:-1;grid-column:1/-1;text-align:left}
+  .brief .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brief .kpis .kpi b{font-size:clamp(2rem,8vw,2.75rem)}
 }
 @media (max-width:480px){
   .brief{grid-template-columns:minmax(0,1fr)}
