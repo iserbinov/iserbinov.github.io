@@ -18,7 +18,7 @@
 .brief .img a{display:block;height:100%;border-radius:inherit}
 /* Миниатюра стоит слева, не меняя сетку текста */
 .row summary{position:relative;grid-template-columns:96px minmax(120px,1fr) minmax(0,1.7fr) minmax(0,.9fr) 20px}
-.work-thumb{position:absolute;inset-inline-start:0;inset-block-start:50%;transform:translateY(-50%);display:block;width:56px;height:40px;object-fit:cover;border-radius:var(--r);background:var(--surface)}
+.work-thumb{position:absolute;inset-inline-start:0;inset-block-start:28px;display:block;width:56px;height:40px;object-fit:cover;border-radius:var(--r);background:var(--surface)}
 .row:not([open]) summary{padding-inline-start:72px}
 .row[open] .work-thumb{display:none}
 .row[open] summary{grid-template-columns:96px minmax(0,1fr) minmax(0,1.7fr) minmax(0,.9fr) 20px;padding-inline-start:0}
@@ -43,7 +43,7 @@
 /* появление: по одному, спокойно */
 
 @media (max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}.tools .tool:nth-child(2){border-top:0}}
-@media (max-width:820px){.row summary{grid-template-columns:72px minmax(0,1fr) 20px;row-gap:4px}.work-thumb{position:absolute;inset-inline-start:0;inset-block-start:var(--s4);width:48px;height:36px}.row:not([open]) summary{padding-inline-start:56px}.row .what,.row .scale{grid-column:2/3}.row .plus{grid-column:3;grid-row:1}}
+@media (max-width:820px){.row summary{grid-template-columns:72px minmax(0,1fr) 20px;row-gap:4px}.row[open] summary{grid-template-columns:72px minmax(0,1fr) 20px}.work-thumb{position:absolute;inset-inline-start:0;inset-block-start:28px;width:48px;height:36px}.row:not([open]) summary{padding-inline-start:56px}.row .what,.row .scale{grid-column:2/3}.row .plus{grid-column:3;grid-row:1}}
 @media (max-width:480px){.tools .tool{grid-template-columns:minmax(0,1fr)}.ai-stack{gap:var(--s2) var(--s5)}}
 @media (max-width:480px){.row:not([open]) summary{padding-inline-start:48px}.work-thumb{width:40px;height:30px}}
 /* KPI с длинной цифрой ($250 млн): колонки переносятся, а не наезжают друг на друга */
