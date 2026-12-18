@@ -1,6 +1,6 @@
 .tlead{margin:var(--s4) 0 0;max-width:60ch;font:300 clamp(1.25rem,2.4vw,1.75rem)/1.4 var(--f-display);letter-spacing:-.015em;color:var(--muted);text-wrap:pretty}
 .case h1{max-width:18ch}
-.cfig.slide{padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
-.cfig.slide img{padding:0;background:var(--surface);border-radius:var(--r4)}
+.cfig.slide{padding:0;background:none;border:0;border-radius:0}
+.cfig.slide img{padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
 .cfig img[data-zoom]:focus:not(:focus-visible){outline:none}
 .cfig img[data-zoom]:focus-visible{outline:2px solid var(--fg);outline-offset:var(--s1)}
