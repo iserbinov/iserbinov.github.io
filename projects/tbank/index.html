@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="text-scale" content="scale">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>T-Банк: Blocks в дизайн-системе TUI — Иван Сербинов</title>
+<meta name="description" content="Работа над блоками дизайн-системы TUI: авторизованный веб, WebView, PWA, доступность и адаптация под iPhone Duo.">
+<meta property="og:title" content="T-Банк: Blocks в дизайн-системе TUI — Иван Сербинов">
+<meta property="og:description" content="Как я развивал блоки TUI для веб-поверхностей Т-Банка">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Иван Сербинов">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>body{margin:0;background:#F6F6F4}@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body{background:#0F0F0E}}html[data-theme="dark"] body{background:#0F0F0E}</style>
+</head>
+<body>
+<a class="skip" href="#main">К&nbsp;содержимому</a>
+<link rel="stylesheet" href="/assets/css/base.css?v=20261206">
+<link rel="stylesheet" href="/assets/css/case.css?v=20261138">
+<link rel="stylesheet" href="/assets/css/tbank.css?v=20261218">
+<div class="wrap nospec" id="wrap">
+  <header class="bar mono">
+    <a class="brand" href="/">serbinov.com</a>
+    <a class="bar-cv" href="/assets/Ivan-Serbinov-CV.pdf" download="Ivan-Serbinov-CV.pdf" aria-label="Скачать CV, PDF">CV<span aria-hidden="true">↓</span></a>
+    <button class="bar-menu mono" type="button" aria-expanded="false" aria-controls="barPanel" data-open="Меню" data-close="Закрыть"><span class="bar-ico" aria-hidden="true"></span><span class="bar-lbl">Меню</span></button>
+    <div class="bar-panel" id="barPanel"><nav aria-label="Основная"><a href="/#work">Работа</a><details class="dd"><summary>Токены</summary><ul class="dd-l"><li><a href="/#tokens">Токены сайта</a></li><li><a href="/system/">Документация</a></li></ul></details><a href="/#about">Обо мне</a><a href="#contact">Контакты</a></nav><span class="tg"><span class="langs" role="group" aria-label="Язык"><span class="lang-cur" aria-current="true">RU</span><span aria-hidden="true">·</span><a href="/en/" hreflang="en" lang="en" data-setlang="en">EN</a></span><button class="toggle mono" id="themeToggle">тема: авто</button></span></div>
+  </header>
+<main id="main" tabindex="-1">
+  <div class="frame"><div class="fname mono"><span>frame/case</span><span>Т-Банк · TUI Blocks</span></div><section class="sheet case">
+    <a class="back" href="/">← Портфолио</a>
+    <h1>600+ блоков, один веб Т-Банка</h1>
+    <p class="tlead">Развивал блоки дизайн-системы TUI для четырёх веб-поверхностей. Основной фокус: авторизованная зона, WebView и PWA</p>
+    <div class="cmeta">
+      <div><span class="mono">Компания</span>Т-Банк</div>
+      <div><span class="mono">Период</span>2026</div>
+      <div><span class="mono">Роль</span>Старший дизайнер дизайн-системы</div>
+      <div><span class="mono">Команда</span>Дизайн-система TUI, стрим Blocks</div>
+    </div>
+    <div class="ckpis three">
+      <div class="kpi"><b>600+</b><span>общих блоков, с которыми я работал</span></div>
+      <div class="kpi"><b>74</b><span>продуктовые команды используют Blocks</span></div>
+      <div class="kpi"><b>4</b><span>веб-поверхности Т-Банка</span></div>
+    </div>
+    <div class="chap"><h2>Контекст</h2><div><p>Веб Т-Банка работает в разных контекстах: публичные страницы, авторизованная зона, WebView внутри мобильного приложения и PWA. Общие блоки связывают компоненты TUI с готовыми страницами и помогают командам собирать продуктовые сценарии на общей основе</p><p>Блоки изолированы как микрофронтенды: у них отдельные репозитории и релизы. Они подключаются к хостовым приложениям через общие контракты. Поэтому консистентность интерфейса зависит не только от компонентов, но и от того, как устроены сами блоки</p></div></div>
+    <div class="chap"><h2>Моя роль</h2><div><p>Я отвечал за веб-направление дизайн-системы, с основным фокусом на авторизованной зоне. Сам проектировал и развивал блоки, обновлял компоненты и документацию, добавлял свойства и функциональность. Со всеми блоками стрима так или иначе работал: выпускал новое, уточнял спецификации и улучшал существующее</p><p>Внешнюю неавторизованную зону вёл второй дизайнер. Стажёр и ИИ-агенты помогали с рутинными задачами, чтобы я мог сосредоточиться на системных решениях и качестве блоков</p></div></div>
+    <div class="chap"><h2>Задача</h2><div><p>Сохранять единый опыт Т-Банка на разных веб-поверхностях, при этом блоки развиваются независимо и используются множеством продуктовых команд</p><ul><li>Согласовать поведение блоков с компонентами TUI и паттернами мобильного приложения</li><li>Поддерживать предсказуемые API блоков и расширять их возможности через props</li><li>Сделать доступность частью повседневной работы с компонентами</li><li>Учитывать новые условия использования, включая широкий экран iPhone Duo</li></ul></div></div>
+    <div class="chap"><h2>Как работал</h2><div><p>Я вёл личный бэклог и синхронизировал его с разработкой и продуктовыми запросами. Вместе определяли приоритет и порядок улучшений, чтобы работа над общей библиотекой отвечала реальным потребностям команд</p><p>Для новых блоков, редизайнов и поддержки использовали гайд по сборке блоков, спецификации и документацию. Решения проходили cross-review и проверку консистентности относительно приложения Т-Банка. После релиза я учитывал обратную связь продуктовых команд</p></div></div>
+    <div class="chap wide"><h2>Развитие блоков</h2><div><h3>Консистентность между поверхностями</h3><p>Обновлял поведение общих элементов так, чтобы они оставались узнаваемыми и предсказуемыми в авторизованной зоне, PWA и WebView. В том числе выравнивал систему нотификаций с паттернами приложения</p><h3>Расширение возможностей</h3><p>Когда сценариям не хватало гибкости, добавлял props и функциональность в блоки. Изменения оставались частью общего решения и были доступны продуктовым командам</p><h3>Адаптация под iPhone Duo</h3><p>Вёл миграцию и адаптацию блоков для широкого экрана: прорабатывал раскрытое состояние, сетку и размеры, а также переход между сложенным и раскрытым режимами</p></div></div>
+    <div class="chap"><h2>Доступность</h2><div><p>Проводил аудит компонентов и исправлял барьеры, которые мешали пользоваться вебом разными способами</p><ul><li>Прорабатывал клавиатурную навигацию и поддержку экранных дикторов</li><li>Повышал контрастность интерфейсов</li><li>Увеличивал области клика ссылок через токены</li><li>Документировал правила для продуктовых команд</li></ul><p>Улучшения выпускались в прод. Результаты проверяли аудитом и cross-review, а также по обратной связи команд. Публичные числовые метрики не раскрываю</p></div></div>
+    <div class="chap"><h2>Результат</h2><div><ul><li>Работал со всеми 600+ блоками стрима: новые блоки, обновления спецификаций и улучшения</li><li>Общие решения использовали 74 продуктовые команды на четырёх веб-поверхностях</li><li>Системные улучшения доступности и консистентности дошли до прода</li><li>У команд были гайды и документация для сборки и поддержки блоков</li></ul><p>Качество оценивали через аудит консистентности относительно приложения, cross-review и обратную связь продуктовых команд</p></div></div>
+    <div class="more"><a class="go" href="/">К портфолио ↗</a><a class="go primary" href="https://t.me/ivanserbinov">Написать в&nbsp;Telegram ↗</a></div>
+  </section></div>
+</main>
+<footer id="contact"><div class="frame"><div class="fname mono"><span>frame/contact</span><span class="size"></span></div><div class="sheet"><div class="cta"><p class="big" data-a="type" data-tok="type/display-m">Ищете дизайнера в&nbsp;дизайн-систему или продукт? Напишите</p><dl class="ways mono"><div><dt>Telegram</dt><dd><a href="https://t.me/ivanserbinov">@ivanserbinov</a></dd></div><div><dt>Почта</dt><dd><a href="mailto:iprestoff@gmail.com">iprestoff@gmail.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ivan-serbinov">ivan-serbinov</a></dd></div><div><dt>CV</dt><dd><a href="/assets/Ivan-Serbinov-CV.pdf" download="Ivan-Serbinov-CV.pdf">PDF, 1&nbsp;страница</a></dd></div></dl></div></div></div><div class="foot mono"><span>© 2026 <a href="/">Иван Сербинов</a></span></div></footer>
+</div>
+<script src="/assets/js/theme.js?v=20261136"></script>
+<script src="/assets/js/case.js?v=20261119" defer></script>
+<script data-goatcounter="https://serbinov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

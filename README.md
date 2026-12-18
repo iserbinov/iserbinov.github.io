@@ -7,8 +7,8 @@
 `404.html`: страница ошибки
 `system/index.html`, `en/system/index.html`: документация токенов и компонентов сайта (русская и английская версии)
 `changelog/index.html`: журнал изменений
-`projects/<кейс>/index.html`: страницы кейсов
-`assets/css`: `base.css` (токены и общие компоненты), `home.css`, `case.css`, `ecom.css`, `tetrika.css`, `element.css`, `sberklass.css`, `system.css`, `changelog.css`, `notfound.css`
+`projects/<кейс>/index.html`: страницы кейсов, включая скрытый кейс `projects/tbank/`
+`assets/css`: `base.css` (токены и общие компоненты), `home.css`, `case.css`, `ecom.css`, `tetrika.css`, `tbank.css`, `element.css`, `sberklass.css`, `system.css`, `changelog.css`, `notfound.css`
 `assets/js`: `home.js` (разметка поверх страницы и таймлайн), `theme.js` (переключатель темы), `case.js` (увеличение иллюстраций в кейсах), `tune.js` (живые токены в карточке «Токены сайта»: акцент, радиус, плотность), `system.js` (переключение разделов на странице /system/)
 `assets/fonts`: локальные шрифты
 `assets/`: картинки WebP, `assets/talks`: обложки выступлений 1848×973
