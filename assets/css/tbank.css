@@ -2,11 +2,5 @@
 .case h1{max-width:18ch}
 .cfig.slide{padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
 .cfig.slide img{padding:0;background:var(--surface);border-radius:var(--r4)}
-.cfig.guide-doc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:var(--s5);padding:var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
-.cfig.guide-doc>img{width:100%;max-height:24rem;object-fit:contain;justify-self:center;background:var(--bg);border-radius:var(--r4)}
-.cfig.guide-doc figcaption{display:grid;gap:var(--s2);margin:0;color:var(--muted);font:400 0.9375rem/1.5 var(--f-body)}
-.cfig.guide-doc figcaption .mono{font-size:0.6875rem}
-.cfig.guide-doc figcaption strong{font:400 clamp(1.25rem,2.4vw,1.75rem)/1.2 var(--f-display);letter-spacing:-.02em;color:var(--fg)}
 .cfig img[data-zoom]:focus:not(:focus-visible){outline:none}
 .cfig img[data-zoom]:focus-visible{outline:2px solid var(--fg);outline-offset:var(--s1)}
-@media (max-width:640px){.cfig.guide-doc{grid-template-columns:minmax(0,1fr);gap:var(--s3)}.cfig.guide-doc>img{max-height:18rem}}
