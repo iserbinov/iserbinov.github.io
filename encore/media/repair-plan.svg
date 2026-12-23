@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#bfd8e5" stroke-width="1"/></pattern></defs>
+<path fill="#edf5f8" d="M0 0h1000v500H0z"/><path fill="url(#grid)" d="M0 0h1000v500H0z"/>
+<g fill="none" stroke="#0a4e7b" stroke-width="9" stroke-linejoin="round"><path d="M220 70h560v360H220zM490 70v135m0 65v160M490 250h290"/></g>
+<path d="M505 266h258v148H505z" fill="#c62820" opacity=".14"/><path d="M505 266h258v148H505z" fill="none" stroke="#c62820" stroke-width="3" stroke-dasharray="9 7"/>
+<text x="520" y="350" fill="#92231c" font-family="Arial,sans-serif" font-size="21">Repair scope</text>
+<text x="30" y="465" fill="#0a4e7b" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">ILLUSTRATIVE PLAN</text>
+</svg>
