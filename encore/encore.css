@@ -161,3 +161,13 @@ dialog dd { margin: 0 0 10px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+.review-bar nav { display:flex; flex-wrap:wrap; gap:18px; }
+.service-card { position:relative; }
+.service-icon { display:block; width:48px; height:48px; margin-top:18px; fill:none; stroke:var(--blue); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.service-card h3 { margin-top:14px; }
+.causes { margin-top:24px; padding:22px 24px; border-left:4px solid var(--blue); background:var(--mist); border-radius:0 12px 12px 0; }
+.causes h3 { font-size:20px; margin-bottom:6px; }
+@media (max-width:580px) {
+  .review-bar nav { gap:12px; }
+  .service-icon { margin-top:8px; width:36px; height:36px; }
+}
