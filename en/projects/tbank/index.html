@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="text-scale" content="scale">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>T-Bank: Blocks in the TUI design system | Ivan Serbinov</title>
+<meta name="description" content="Designing TUI blocks for signed-in web experiences, WebView and PWA, including accessibility and iPhone Duo layouts.">
+<meta property="og:title" content="T-Bank: Blocks in the TUI design system | Ivan Serbinov">
+<meta property="og:description" content="How I designed and maintained shared TUI blocks across T-Bank’s web products">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ivan Serbinov">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/golos-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>body{margin:0;background:#F6F6F4}@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body{background:#0F0F0E}}html[data-theme="dark"] body{background:#0F0F0E}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="/assets/css/base.css?v=20261206">
+<link rel="stylesheet" href="/assets/css/case.css?v=20261138">
+<link rel="stylesheet" href="/assets/css/tbank.css?v=20261218.4">
+<div class="wrap nospec" id="wrap">
+  <header class="bar mono">
+    <a class="brand" href="/en/">serbinov.com</a>
+    <a class="bar-cv" href="/assets/Ivan-Serbinov-CV-en.pdf" download="Ivan-Serbinov-CV-en.pdf" data-goatcounter-click="cv-bar" aria-label="Download CV, PDF">CV<span aria-hidden="true">↓</span></a>
+    <button class="bar-menu mono" type="button" aria-expanded="false" aria-controls="barPanel" data-open="Menu" data-close="Close"><span class="bar-ico" aria-hidden="true"></span><span class="bar-lbl">Menu</span></button>
+    <div class="bar-panel" id="barPanel">
+    <nav aria-label="Main">
+      <a href="/en/#work">Work</a>
+      <details class="dd"><summary>Tokens</summary><ul class="dd-l"><li><a href="/en/#tokens">Site tokens</a></li><li><a href="/en/system/">Documentation</a></li></ul></details>
+      <a href="/en/#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="tg"><span class="langs" role="group" aria-label="Language"><a href="/projects/tbank/" hreflang="ru" lang="ru" data-setlang="ru">RU</a><span aria-hidden="true">·</span><span class="lang-cur" aria-current="true">EN</span></span><button class="toggle mono" id="themeToggle">theme: auto</button></span>
+    </div>
+  </header>
+<main id="main" tabindex="-1">
+  <div class="frame"><div class="fname mono"><span>frame/case</span><span>T-Bank · TUI Blocks</span></div><section class="sheet case">
+    <a class="back" href="/en/">← Portfolio</a>
+    <h1>600+ shared blocks across T-Bank’s web products</h1>
+    <p class="tlead">I developed blocks for the TUI design system across four web environments, focusing on the signed-in experience, in-app WebView and progressive web app (PWA).</p>
+    <div class="cmeta">
+      <div><span class="mono">Company</span>T-Bank</div>
+      <div><span class="mono">Year</span>2026</div>
+      <div><span class="mono">Role</span>Senior Design System Designer</div>
+      <div><span class="mono">Team</span>TUI design system, Blocks team</div>
+    </div>
+    <figure class="ccover"><img src="/assets/tui-cover-en.webp" alt="TUI blocks in T-Bank web products" width="1600" height="533" fetchpriority="high" decoding="async"></figure>
+    <div class="ckpis three">
+      <div class="kpi"><b>600+</b><span>shared blocks I worked on</span></div>
+      <div class="kpi"><b>74</b><span>product teams using Blocks</span></div>
+      <div class="kpi"><b>4</b><span>T-Bank web environments</span></div>
+    </div>
+    <div class="chap"><h2>Context</h2><div><p>T-Bank customers use public pages, signed-in pages, a WebView inside the mobile app and a PWA. Product teams build pages from shared blocks that combine TUI components into complete interactions.</p><p>Each block is a microfrontend with its own repository and release cycle. Host applications integrate blocks through shared contracts. The design of each block shapes how consistent the finished pages feel.</p><figure class="cfig slide"><img src="/assets/tbank/architecture.webp" alt="Design system layers from TUI components to blocks and pages" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="mono">Teams assemble pages from blocks and build blocks from TUI components.</figcaption></figure><figure class="cfig slide"><img src="/assets/tbank/components-blocks.webp" alt="A product block built from TUI components" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="mono">TUI components provide the interface elements. Blocks combine them into a product interaction.</figcaption></figure><figure class="cfig slide"><img src="/assets/tbank/isolation-contracts.webp" alt="Block isolation, ownership and integration contracts" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="mono">Each block has an owning team, ships independently and connects to its host through a shared contract.</figcaption></figure></div></div>
+    <div class="chap"><h2>My role</h2><div><p>I owned web design within the design system, focusing on the signed-in experience. I designed and maintained blocks, updated components and documentation, and added properties and features. My work spanned the entire library, from releasing new blocks to refining specifications for existing ones.</p><p>A second designer owned the public web experience. An intern and AI agents helped with routine work, giving me time to focus on design decisions that affected the library as a whole.</p></div></div>
+    <div class="chap"><h2>Design goals</h2><div><p>Give customers a consistent experience across T-Bank’s web products while teams build, release and reuse blocks independently.</p><ul><li>Align block behavior with TUI components and mobile app patterns.</li><li>Keep block APIs predictable as we add new props.</li><li>Make accessibility part of everyday component design.</li><li>Support new layouts, including the wider screen on iPhone Duo.</li></ul></div></div>
+    <div class="chap"><h2>How I worked</h2><div><p>I maintained a design backlog and reviewed it with engineers alongside requests from product teams. Together we decided which library changes to ship first.</p><p>We wrote specifications and documentation for new blocks, redesigns and maintenance work. Peers reviewed the designs, and we checked them against patterns in the T-Bank app. After each release, I used feedback from product teams to guide further changes.</p></div></div>
+    <div class="chap wide"><h2>Developing the blocks</h2><div><h3>Consistent behavior across environments</h3><p>I updated shared elements so customers could recognize them and anticipate how they would behave on signed-in pages, in the PWA and in WebView. For example, I aligned web notifications with the patterns used in the mobile app.</p><h3>Extending existing blocks</h3><p>When a product team needed more flexibility, I added props and functionality to the shared block so other teams could use them too.</p><figure class="cfig slide"><img src="/assets/tbank/shared-local-blocks.webp" alt="Shared and feature-specific blocks on a product page" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="mono">Shared blocks serve multiple features. Local blocks handle an interaction specific to one feature.</figcaption></figure><h3>Adapting blocks for iPhone Duo</h3><p>I led the migration to the wider screen, designing the expanded layout, grid and sizing, as well as the transition between folded and unfolded states.</p></div></div>
+    <div class="chap"><h2>Accessibility</h2><div><p>I audited components and fixed barriers that affected how people could use the web interface.</p><ul><li>Improved keyboard navigation and screen reader support.</li><li>Increased interface contrast.</li><li>Used design tokens to enlarge link hit areas.</li><li>Documented accessibility guidance for product teams.</li></ul><p>We shipped the changes and checked them through audits, peer review and feedback from product teams. Accessibility metrics are internal.</p></div></div>
+    <div class="chap"><h2>Results</h2><div><ul><li>I worked across all 600+ blocks, designing new ones, updating specifications and improving existing behavior.</li><li>74 product teams used the shared blocks across four web environments.</li><li>Accessibility and consistency improvements shipped to production.</li><li>Teams had guides for building and maintaining blocks.</li></ul><p>We assessed quality through consistency audits against the mobile app, peer review and feedback from product teams.</p></div></div>
+    <div class="chap"><h2>Reason for leaving</h2><p>I left T-Bank because the project was shut down.</p></div>
+    <div class="more"><a class="go" href="/en/">Back to portfolio ↗</a><a class="go primary" href="https://t.me/ivanserbinov">Message me on Telegram ↗</a></div>
+  </section></div>
+</main>
+<footer id="contact">
+    <div class="frame"><div class="fname mono"><span>frame/contact</span><span class="size"></span></div><div class="sheet"><div class="cta">
+      <p class="big" data-a="type" data-tok="type/display-m">Looking for a&nbsp;designer for a&nbsp;design system or&nbsp;a&nbsp;product? Get in&nbsp;touch</p>
+      <dl class="ways mono">
+        <div><dt>Telegram</dt><dd><a href="https://t.me/ivanserbinov">@ivanserbinov</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:iprestoff@gmail.com">iprestoff@gmail.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ivan-serbinov">ivan-serbinov</a></dd></div>
+        <div><dt>CV</dt><dd><a href="/assets/Ivan-Serbinov-CV-en.pdf" download="Ivan-Serbinov-CV-en.pdf" data-goatcounter-click="cv-contacts">PDF, 1&nbsp;page</a></dd></div>
+      </dl>
+    </div>
+    </div></div>
+    <div class="foot mono">
+      <span>© 2026 <a href="/en/">Ivan Serbinov</a></span>
+    </div>
+  </footer>
+</div>
+<script src="/assets/js/theme.js?v=20261136"></script>
+<script src="/assets/js/case.js?v=20261119" defer></script>
+<script data-goatcounter="https://serbinov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
