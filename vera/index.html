@@ -1110,26 +1110,7 @@
       ];
 
       const still=matchMedia('(prefers-reduced-motion: reduce)');
-      const spark=document.createElement('canvas');spark.width=spark.height=64;
-      const brush=spark.getContext('2d'),light=brush.createRadialGradient(32,32,0,32,32,32);
-      light.addColorStop(0,'#efffff'); light.addColorStop(.095,'#96faff');light.addColorStop(.16,'#3deaff99');light.addColorStop(.35,'#00ceff36');light.addColorStop(1,'#00bfff00');brush.fillStyle=light;brush.fillRect(0,0,64,64);
-      const dust=Array.from({length:240},(_,i)=>({x:Math.random(),y:Math.random(),z:i%13===0?1:.13+Math.random()*.55,phase:Math.random()*6.283}));
-      let raf=0,previous=-100,clock=0,px=0,py=0;
-      let pointerUntil=0;window.addEventListener('pointermove',e=>{mouse.x=e.clientX/w;mouse.y=e.clientY/h;pointerUntil=performance.now()+1400},{passive:true});function paintDust(t){
-        const count=Math.min(dust.length,Math.max(46,Math.round(w*h/7800)));
-        px+=((mouse.x-.5)*16-px)*.055;py+=((mouse.y-.35)*12-py)*.055;
-        ctx.save();ctx.globalCompositeOperation='lighter';
-        for(let i=0;i<count;i++){
-          const {x,y,z,phase}=dust[i],r=3+z*z*9;
-          const speed=13+31*z+5*Math.sin(phase),freq=.45+z*.48;
-          const wx=Math.sin(t*freq+phase)*(15+22*z)+Math.cos(t*.32+phase*3)*18;
-          let u=x*w+wx+px*z,v=((y*(h+64)-t*speed+py*z+10*Math.sin(t*.8+phase))%(h+64)+h+64)%(h+64)-32;
-          const dx=u-mouse.x*w,dy=v-mouse.y*h,d=Math.hypot(dx,dy),push=Math.max(0,1-d/165)**2*Math.max(0,Math.min(1,(pointerUntil-performance.now())/850))*55;
-          u+=push*(dx-dy*.48)/(d+1);v+=push*(dy+dx*.48)/(d+1);
-          ctx.globalAlpha=(.33+.58*z)*(.72+.28*Math.sin(t*(1.15+z)+phase));
-          ctx.drawImage(spark,u-r,v-r,2*r,2*r);
-        }ctx.restore();
-      }
+      let raf=0,previous=-100,clock=0;
       function draw(now){
         if(!still.matches)raf=requestAnimationFrame(draw);
         if(now-previous<32&&!still.matches)return;
@@ -1150,7 +1131,7 @@
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
         });
-        paintDust(time*.001);
+        
       }
       function restart(){cancelAnimationFrame(raf);previous=-100;if(!document.hidden)raf=requestAnimationFrame(draw)}
       still.addEventListener('change',restart);document.addEventListener('visibilitychange',restart);window.addEventListener('resize',restart);restart();
