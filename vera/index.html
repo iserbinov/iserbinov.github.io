@@ -4,7 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AURA® STUDIO — Продюсерский центр ИИ-аватаров</title>
-  <!-- Tailwind CSS -->
+    <style id="aura-eclipse">
+    #top {background:linear-gradient(0deg,#070911 0%,transparent 23%),radial-gradient(ellipse at 74% 44%,#030f30 0%,#05194a 20%,transparent 48%),linear-gradient(115deg,#05103e,#0a2da7 52%,#0d1b84 80%,#14094c)}
+    #top .muse:before,#top .muse:after{content:'';position:absolute;inset:auto;top:45%;left:50%;height:92%;width:auto;aspect-ratio:1;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);filter:none}
+    #top .muse:before{background:radial-gradient(circle,#060d21 0 42%,#07163a 54%,transparent 70%),conic-gradient(from 25deg,#1429af,#7632ff,#db9fff,#4e24e4,#091853,#07164b,#1259ff,#09dfff,#155dff,#1429af);box-shadow:-32px -8px 105px #006affaa,32px 0 108px #6436ff99;filter:blur(16px);opacity:.84}
+    #top .muse:after{background:conic-gradient(from 0deg,transparent 1%,#878fff77 11%,#f6efff 21%,#ae60ff 28%,transparent 42% 60%,#0276ff 67%,#cfffff 77%,#3ad9ff 82%,transparent 99%);mask-image:radial-gradient(closest-side,transparent 86%,#0001 94%,#0005 98%,black 99.3%,transparent 100%);animation:auraShift 10s ease-in-out infinite alternate}
+    #top .muse canvas{mask-image:radial-gradient(ellipse 52% 64% at 50% 56%,black 66%,transparent 96%),linear-gradient(transparent,black 10% 84%,transparent 100%);mask-composite:intersect}
+    @keyframes auraShift{from{transform:translate(-50%,-50%) rotate(-14deg)}to{transform:translate(-50%,-50%) rotate(18deg)}}
+    @media(max-width:1023px){#top .muse:before,#top .muse:after{height:83%}#top{background:linear-gradient(170deg,#08145b,#0d2a99 42%,#070911 99%)}}
+    @media(prefers-reduced-motion:reduce){#top .muse:after{animation:none}}
+  </style>
+<!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Unbounded & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
