@@ -1125,22 +1125,25 @@
       light.addColorStop(0,'#efffff'); light.addColorStop(.095,'#96faff');light.addColorStop(.16,'#3deaff99');light.addColorStop(.35,'#00ceff36');light.addColorStop(1,'#00bfff00');brush.fillStyle=light;brush.fillRect(0,0,64,64);
       const dust=Array.from({length:240},(_,i)=>({x:Math.random(),y:Math.random(),z:i%13===0?1:.13+Math.random()*.55,phase:Math.random()*6.283}));
       let raf=0,previous=-100,clock=0,px=0,py=0;
-      function paintDust(t){
+      let pointerUntil=0;window.addEventListener('pointermove',e=>{mouse.x=e.clientX/w;mouse.y=e.clientY/h;pointerUntil=performance.now()+1400},{passive:true});function paintDust(t){
         const count=Math.min(dust.length,Math.max(46,Math.round(w*h/7800)));
         px+=((mouse.x-.5)*16-px)*.055;py+=((mouse.y-.35)*12-py)*.055;
         ctx.save();ctx.globalCompositeOperation='lighter';
         for(let i=0;i<count;i++){
           const {x,y,z,phase}=dust[i],r=3+z*z*9;
-          const u=x*w+Math.sin(t*.21+phase)*(5+12*z)+px*z;
-          const v=((y*(h+48)-t*(2+8*z)+py*z)%(h+48)+h+48)%(h+48)-24;
-          ctx.globalAlpha=(.28+.57*z)*(.78+.22*Math.sin(t*(.4+z*.55)+phase));
+          const speed=13+31*z+5*Math.sin(phase),freq=.45+z*.48;
+          const wx=Math.sin(t*freq+phase)*(15+22*z)+Math.cos(t*.32+phase*3)*18;
+          let u=x*w+wx+px*z,v=((y*(h+64)-t*speed+py*z+10*Math.sin(t*.8+phase))%(h+64)+h+64)%(h+64)-32;
+          const dx=u-mouse.x*w,dy=v-mouse.y*h,d=Math.hypot(dx,dy),push=Math.max(0,1-d/165)**2*Math.max(0,Math.min(1,(pointerUntil-performance.now())/850))*55;
+          u+=push*(dx-dy*.48)/(d+1);v+=push*(dy+dx*.48)/(d+1);
+          ctx.globalAlpha=(.33+.58*z)*(.72+.28*Math.sin(t*(1.15+z)+phase));
           ctx.drawImage(spark,u-r,v-r,2*r,2*r);
         }ctx.restore();
       }
       function draw(now){
         if(!still.matches)raf=requestAnimationFrame(draw);
         if(now-previous<32&&!still.matches)return;
-        clock+=Math.min(50,now-previous);previous=now;const time=clock;
+        clock+=Math.min(120,now-previous);previous=now;const time=clock;
         ctx.clearRect(0, 0, w, h);
         orbs.forEach((orb) => {
           const dx = Math.sin(time * orb.speed + orb.offset) * 0.06 + (mouse.x - 0.5) * 0.05;
@@ -1403,80 +1406,135 @@
       if (e.target === designDrawer) closeDrawer();
     });
   </script>
-<script>
-(function () {
-  const canvas = document.querySelector('#sculpture');
-  if (!canvas) return;
-  const gl = canvas.getContext('webgl', {alpha:true, antialias:true, premultipliedAlpha:false});
-  const stage = canvas.closest('.sculpture-stage');
-  const fallback = () => stage.classList.add('stage-fallback');
-  if (!gl) { fallback(); return; }
-  const sub = (a,b) => a.map((v,i)=>v-b[i]);
-  const add = (a,b) => a.map((v,i)=>v+b[i]);
-  const mul = (a,k) => a.map(v=>v*k);
-  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-  const unit = a => mul(a,1/(Math.hypot(...a)||1));
-  const center = t => [(2+.66*Math.cos(3*t))*Math.cos(2*t)/2.9,(2+.66*Math.cos(3*t))*Math.sin(2*t)/2.9,.66*Math.sin(3*t)/2.9];
-  function point(t,u) {
-    const c=center(t), v=unit(sub(center(t+.001),center(t-.001)));
-    const b=unit(cross(v,[0,0,1])), n=unit(cross(v,b));
-    const a=2*t+.45*Math.sin(3*t), b1=add(mul(b,Math.cos(a)),mul(n,Math.sin(a)));
-    const n1=add(mul(n,Math.cos(a)),mul(b,-Math.sin(a)));
-    return add(c,add(mul(b1,.23*Math.cos(u)),mul(n1,.055*Math.sin(u))));
-  }
-  const positions=[], normals=[], indices=[], T=384, U=24;
-  for(let i=0;i<=T;i++) for(let j=0;j<=U;j++) {
-    const t=i/T*Math.PI*2,u=j/U*Math.PI*2;
-    positions.push(...point(t,u));
-    normals.push(...unit(cross(sub(point(t,u+.001),point(t,u-.001)),sub(point(t+.001,u),point(t-.001,u)))));
-    if(i<T&&j<U) {const k=i*(U+1)+j;indices.push(k,k+1,k+U+1,k+1,k+U+2,k+U+1);}
-  }
-  const vertex=`attribute vec3 p;attribute vec3 n;uniform float time;uniform float aspect;uniform vec2 mouse;varying vec3 normal;varying vec3 world;
-  mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,-s,0.,s,c);}
-  mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,s,0.,1.,0.,-s,0.,c);}
-  mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,-s,0.,s,c,0.,0.,0.,1.);}
-  void main(){mat3 r=rz(.22*sin(time*.27))*ry(time*.18+mouse.x*.35)*rx(.48+mouse.y*.28+.18*sin(time*.4));world=r*p;normal=r*n;gl_Position=vec4(world.x*3.25/aspect,world.y*3.25,-world.z*.8,3.8-world.z);}`;
-  const fragment=`precision highp float;varying vec3 normal;varying vec3 world;uniform float time;
-  float band(float x,float c,float w){return 1.-smoothstep(w,w+.055,abs(x-c));}
-  void main(){vec3 n=normalize(normal),v=normalize(vec3(0.,0.,3.8)-world);if(dot(n,v)<0.)n=-n;
-  vec3 r=reflect(-v,n);float fres=pow(1.-max(dot(n,v),0.),3.);float y=r.y+.12*sin(time*.45);
-  vec3 col=vec3(.035,.045,.095)+vec3(.10,.12,.25)*(.5+.5*r.y);
-  col+=vec3(.17,.37,1.)*band(r.x+.14*sin(time*.3),-.55,.22);
-  col+=vec3(.61,.35,1.)*band(y,.40,.19);
-  col+=vec3(.93,.88,1.)*band(y,.11,.035);
-  col+=vec3(1.,.38,.13)*band(y,-.61,.12);
-  col+=vec3(.32,.54,1.)*fres*.58;
-  col+=vec3(.78,.78,1.)*pow(max(dot(n,normalize(vec3(-.6,.8,1.))),0.),42.)*.5;
-  gl_FragColor=vec4(pow(clamp(col,0.,1.),vec3(.83)),1.);}`;
-  function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
-  const program=gl.createProgram();
-  gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){fallback();return;}
-  gl.useProgram(program);
-  function attribute(name,data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const l=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0);}
-  attribute('p',positions);attribute('n',normals);
-  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
-  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
-  const tm=gl.getUniformLocation(program,'time'),asp=gl.getUniformLocation(program,'aspect'),mo=gl.getUniformLocation(program,'mouse');
-  let x=0,y=0,tx=0,ty=0,last=0,visible=true;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1;ty=(e.clientY-b.top)/b.height*2-1;});
-  stage.addEventListener('pointerleave',()=>{tx=ty=0;});
-  new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(stage);
-  function frame(t){
-    if(visible&&t-last>33){
-      const b=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.4),w=Math.max(1,Math.round(b.width*d)),h=Math.max(1,Math.round(b.height*d));
-      if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-      gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      x+=(tx-x)*.06;y+=(ty-y)*.06;gl.uniform1f(tm,reduced.matches?0:t*.001);gl.uniform1f(asp,w/h);gl.uniform2f(mo,reduced.matches?0:x,reduced.matches?0:y);
-      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);last=t;
-    }
-    if(!reduced.matches)requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
+<style>.sculpture-stage{cursor:grab;touch-action:pan-y}.sculpture-stage:active{cursor:grabbing}.stage-orbits{display:none}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>(()=>{
+let canvas=document.querySelector('#sculpture'),stage=canvas.parentElement;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let draw,resize,drag=null,tx=.15,ty=0,x=tx,y=0,mx=0,my=0,t=0,last=0,raf=0,on=true;
+function init(THREE){
+const currentTheme={c1:0x3b82f6,c2:0x8b5cf6,c3:0xf59e0b};
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,100);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+const ambientLight = new THREE.AmbientLight(0x181b28, 0.85);
+      scene.add(ambientLight);
 
-</script>
+      const keyLight = new THREE.PointLight(currentTheme.c1, 5.5, 22);
+      keyLight.position.set(4.5, 2.8, 4.5);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.PointLight(currentTheme.c2, 5.0, 22);
+      fillLight.position.set(-4.5, -2.2, 3.5);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.PointLight(currentTheme.c3, 3.8, 18);
+      rimLight.position.set(0.5, -3.5, -3.0);
+      scene.add(rimLight);
+
+      const topSpecular = new THREE.DirectionalLight(0xffffff, 1.4);
+      topSpecular.position.set(0, 6, 4);
+      scene.add(topSpecular);
+
+      // Master Group for the 3D Neural Core
+      const coreGroup = new THREE.Group();
+      scene.add(coreGroup);
+
+      
+const obsidianMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x0a0d16,
+        metalness: 0.88,
+        roughness: 0.14,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+        reflectivity: 1.0,
+        emissive: 0x050914,
+        emissiveIntensity: 0.45,
+      });
+
+      const wireframeMaterial = new THREE.MeshBasicMaterial({
+        color: currentTheme.c1,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.28,
+        blending: THREE.AdditiveBlending,
+      });
+
+      
+const torusGeo = new THREE.TorusKnotGeometry(1.08, 0.34, 180, 28, 2, 3);
+      const torusMesh = new THREE.Mesh(torusGeo, obsidianMaterial);
+      torusMesh.visible = true;
+      coreGroup.add(torusMesh);
+
+      const torusWire = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(1.12, 0.36, 96, 16, 2, 3),
+        wireframeMaterial
+      );
+      torusWire.visible = true;
+      coreGroup.add(torusWire);
+
+      
+const ringMat1 = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.95,
+        roughness: 0.12,
+        transparent: true,
+        opacity: 0.58,
+      });
+      const ringMat2 = new THREE.MeshStandardMaterial({
+        color: currentTheme.c1,
+        metalness: 0.9,
+        roughness: 0.18,
+        emissive: currentTheme.c1,
+        emissiveIntensity: 0.55,
+        transparent: true,
+        opacity: 0.65,
+      });
+
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.016, 16, 120), ringMat1);
+      ring1.rotation.x = Math.PI * 0.36;
+      ring1.rotation.y = Math.PI * 0.18;
+      coreGroup.add(ring1);
+
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.01, 16, 120), ringMat2);
+      ring2.rotation.x = -Math.PI * 0.28;
+      ring2.rotation.y = Math.PI * 0.42;
+      coreGroup.add(ring2);
+
+      
+const env=document.createElement('canvas');env.width=512;env.height=256;
+const c=env.getContext('2d'),g=c.createLinearGradient(0,0,0,256);
+['#171641','#4d72ff','#e9fcff','#142456','#030515','#7d49ed','#ff9551','#01020c'].forEach((v,i)=>g.addColorStop([0,.24,.31,.34,.56,.67,.78,1][i],v));c.fillStyle=g;c.fillRect(0,0,512,256);
+const tex=new THREE.CanvasTexture(env);tex.mapping=THREE.EquirectangularReflectionMapping;scene.environment=tex;obsidianMaterial.envMapIntensity=2.3;
+resize=(w,h)=>{renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=7.2/Math.min(1,w/h);camera.updateProjectionMatrix()};
+draw=()=>{coreGroup.rotation.set(x,y,0);coreGroup.position.y=.12*Math.sin(.9*t);ring1.rotation.z=t*.28;ring2.rotation.z=-t*.22;renderer.render(scene,camera)};
+}
+function software(){
+canvas.replaceWith(canvas=canvas.cloneNode(false));
+const c=canvas.getContext('2d'),pi=Math.PI;
+let k,w,h;
+const bead=document.createElement('canvas');bead.width=bead.height=192;
+const brush=bead.getContext('2d'),f=brush.createRadialGradient(65,49,1,96,96,96);
+for(const [p,v] of [[0,'#ffffff'],[.11,'#9cebff'],[.21,'#5279fc'],[.48,'#182468'],[.7,'#090d29'],[.89,'#5524a4'],[.97,'#a894ff'],[1,'#4e69ff']])f.addColorStop(p,v);
+brush.fillStyle=f;brush.beginPath();brush.arc(96,96,96,0,Math.PI*2);brush.fill();
+resize=(a,b)=>{const d=Math.min(devicePixelRatio,1.5);w=canvas.width=a*d;h=canvas.height=b*d;k=Math.min(w,h)/5.55};
+const pts=Array.from({length:640},(_,i)=>{let a=i*pi/320,r=.54*(2+Math.cos(3*a));return [r*Math.cos(2*a),r*Math.sin(2*a),.54*Math.sin(3*a)]});
+draw=()=>{c.clearRect(0,0,w,h);c.save();c.translate(w/2,h/2-k*.12*Math.sin(.9*t));c.scale(k,k);
+for(let i=0;i<2;i++){c.beginPath();c.ellipse(0,0,2.4-i*.22,.83+i*.4,(i?-.72:.48)+.22*Math.sin(t*.36+i),0,2*pi);c.lineWidth=.01;c.strokeStyle=i?'#acbbff88':'#487effbb';c.stroke()}
+let list=pts.map(([a,b,d],i)=>{let X=a*Math.cos(y)+d*Math.sin(y),Z=d*Math.cos(y)-a*Math.sin(y),Y=b*Math.cos(x)-Z*Math.sin(x),z=b*Math.sin(x)+Z*Math.cos(x),p=7.2/(7.2-z);return [X*p,-Y*p,z,.34*p,i]});
+let stamps=list.map(([a,b,z,r,i])=>{let [u,v]=list[(i+2)%640],q=Math.atan2(v-b,u-a);return [a,b,z,r,q,i]});
+for(let [a,b,z,r,q,i] of stamps.sort((a,b)=>a[2]-b[2])){c.drawImage(bead,a-r,b-r,2*r,2*r);if(i%7===0){c.beginPath();c.arc(a,b,r,0,pi*2);c.strokeStyle='#7ed3ff55';c.lineWidth=.004;c.stroke()}}c.restore()};
+}
+try{init(window.THREE)}catch(e){software()}
+function fit(){resize(stage.clientWidth,stage.clientHeight);draw()}
+new ResizeObserver(fit).observe(stage);fit();
+function run(now){raf=0;if(!on||document.hidden)return;let dt=Math.min(.05,(now-last)/1000);last=now;if(!reduced.matches){t+=dt;if(!drag)ty+=dt*.168}
+const a=reduced.matches?1:1-Math.exp(-dt*5);
+x+=(tx+my*.25+Math.min(1,scrollY/innerHeight)*.45-x)*a;y+=(ty+mx*.35-y)*a;draw();if(!reduced.matches)start()}
+function start(){if(!raf&&on&&!document.hidden)raf=requestAnimationFrame(run)}
+stage.onpointerdown=e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{let b=stage.getBoundingClientRect();if(drag){ty+=(e.clientX-drag[0])*.009;tx+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];start()}else if(!reduced.matches){mx=2*(e.clientX-b.left)/b.width-1;my=2*(e.clientY-b.top)/b.height-1}};
+stage.onlostpointercapture=()=>drag=null;stage.onpointerleave=()=>{mx=my=0};
+new IntersectionObserver(es=>{on=es[0].isIntersecting;start()}).observe(stage);reduced.addEventListener('change',start);document.addEventListener('visibilitychange',start);start()
+})();</script>
 <script>(()=>{const activeTheme={rgb:'43,91,255',srgb:'139,61,255'};(function initWaveform() {
       const canvas = document.getElementById('waveform-canvas');
       if (!canvas) return;
