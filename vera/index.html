@@ -282,7 +282,7 @@
 <body class="selection:bg-violet-500/40 selection:text-white">
 
   <!-- Animated Ambient Background Canvas -->
-  <canvas id="ambient-canvas"></canvas>
+  <canvas aria-hidden="true" id="ambient-canvas"></canvas>
   <div class="noise-overlay"></div>
 
   <!-- Main Content Wrapper -->
@@ -786,7 +786,28 @@
         { x: 0.52, y: 0.78, r: 0.38, color: '255, 107, 44', alpha: 0.13, speed: 0.00035, offset: 4 },
       ];
 
-      function draw(time) {
+      const still=matchMedia('(prefers-reduced-motion: reduce)');
+      const spark=document.createElement('canvas');spark.width=spark.height=64;
+      const brush=spark.getContext('2d'),light=brush.createRadialGradient(32,32,0,32,32,32);
+      light.addColorStop(0,'#efffff'); light.addColorStop(.095,'#96faff');light.addColorStop(.16,'#3deaff99');light.addColorStop(.35,'#00ceff36');light.addColorStop(1,'#00bfff00');brush.fillStyle=light;brush.fillRect(0,0,64,64);
+      const dust=Array.from({length:240},(_,i)=>({x:Math.random(),y:Math.random(),z:i%13===0?1:.13+Math.random()*.55,phase:Math.random()*6.283}));
+      let raf=0,previous=-100,clock=0,px=0,py=0;
+      function paintDust(t){
+        const count=Math.min(dust.length,Math.max(46,Math.round(w*h/7800)));
+        px+=((mouse.x-.5)*16-px)*.055;py+=((mouse.y-.35)*12-py)*.055;
+        ctx.save();ctx.globalCompositeOperation='lighter';
+        for(let i=0;i<count;i++){
+          const {x,y,z,phase}=dust[i],r=3+z*z*9;
+          const u=x*w+Math.sin(t*.21+phase)*(5+12*z)+px*z;
+          const v=((y*(h+48)-t*(2+8*z)+py*z)%(h+48)+h+48)%(h+48)-24;
+          ctx.globalAlpha=(.28+.57*z)*(.78+.22*Math.sin(t*(.4+z*.55)+phase));
+          ctx.drawImage(spark,u-r,v-r,2*r,2*r);
+        }ctx.restore();
+      }
+      function draw(now){
+        if(!still.matches)raf=requestAnimationFrame(draw);
+        if(now-previous<32&&!still.matches)return;
+        clock+=Math.min(50,now-previous);previous=now;const time=clock;
         ctx.clearRect(0, 0, w, h);
         orbs.forEach((orb) => {
           const dx = Math.sin(time * orb.speed + orb.offset) * 0.06 + (mouse.x - 0.5) * 0.05;
@@ -803,9 +824,10 @@
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
         });
-        requestAnimationFrame(draw);
+        paintDust(time*.001);
       }
-      requestAnimationFrame(draw);
+      function restart(){cancelAnimationFrame(raf);previous=-100;if(!document.hidden)raf=requestAnimationFrame(draw)}
+      still.addEventListener('change',restart);document.addEventListener('visibilitychange',restart);window.addEventListener('resize',restart);restart();
     })();
 
     // 2. Scroll Reveal Observer
